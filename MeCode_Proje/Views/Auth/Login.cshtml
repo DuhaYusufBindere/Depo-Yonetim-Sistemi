@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DepoMaster - Giriş & Kayıt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand h1 {
+            color: #667eea;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .brand p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .tab-button {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .tab-button.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-content {
+            position: relative;
+        }
+
+        .form-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        @@keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .user-type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .user-type-option {
+            position: relative;
+        }
+
+        .user-type-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .user-type-label {
+            display: block;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .user-type-option input[type="radio"]:checked + .user-type-label {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        @@media (max-width: 480px) {
+            .auth-container {
+                margin: 20px;
+                padding: 30px 25px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="brand">
+            <h1>🏢 DepoMaster</h1>
+            <p>Depo yönetiminizi profesyonelleştirin</p>
+        </div>
+
+        <!-- Uyarı Mesajları -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- Tab Butonları -->
+        <div class="form-tabs">
+            <button type="button" class="tab-button active" onclick="showTab('login')">
+                Giriş Yap
+            </button>
+            <button type="button" class="tab-button" onclick="showTab('register')">
+                Kayıt Ol
+            </button>
+        </div>
+
+        <!-- Form İçeriği -->
+        <div class="form-content">
+            
+            <!-- Giriş Formu -->
+            <div id="login-panel" class="form-panel active">
+                <form method="post" action="@Url.Action("LoginUser", "Auth")">
+                    <div class="form-group">
+                        <label for="login-email">E-posta Adresi</label>
+                        <input type="email" id="login-email" name="hesapMail" class="form-control" 
+                               placeholder="ornek@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Şifre</label>
+                        <input type="password" id="login-password" name="hesapSifre" class="form-control" 
+                               placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Giriş Yap
+                    </button>
+                </form>
+
+                <div class="forgot-password">
+                    <a href="#" onclick="alert('Şifre sıfırlama özelliği yakında eklenecek!')">
+                        Şifremi Unuttum
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kayıt Formu -->
+            <div id="register-panel" class="form-panel">
+                <form method="post" action="@Url.Action("Register", "Auth")">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-firstname">Ad</label>
+                            <input type="text" id="register-firstname" name="hesapAd" class="form-control" 
+                                   placeholder="Adınız" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-lastname">Soyad</label>
+                            <input type="text" id="register-lastname" name="hesapSoyad" class="form-control" 
+                                   placeholder="Soyadınız" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-email">E-posta Adresi</label>
+                        <input type="email" id="register-email" name="hesapMail" class="form-control" 
+                               placeholder="ornek@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-phone">Telefon Numarası</label>
+                        <input type="tel" id="register-phone" name="hesapTelNo" class="form-control" 
+                               placeholder="+90 5XX XXX XX XX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password">Şifre</label>
+                        <input type="password" id="register-password" name="hesapSifre" class="form-control" 
+                               placeholder="En az 6 karakter" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hesap Türü</label>
+                        <div class="user-type-selector">
+                            <div class="user-type-option">
+                                <input type="radio" id="user-type-admin" name="hesapTur" value="0">
+                                <label for="user-type-admin" class="user-type-label">
+                                    👑 Yönetici
+                                </label>
+                            </div>
+                            <div class="user-type-option">
+                                <input type="radio" id="user-type-user" name="hesapTur" value="1" checked>
+                                <label for="user-type-user" class="user-type-label">
+                                    👤 Kullanıcı
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-description">Açıklama (Opsiyonel)</label>
+                        <input type="text" id="register-description" name="description" class="form-control" 
+                               placeholder="Kısa bir açıklama...">
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Hesap Oluştur
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Tab butonlarını güncelle
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Panel'leri güncelle
+            const panels = document.querySelectorAll('.form-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+            
+            document.getElementById(tabName + '-panel').classList.add('active');
+        }
+
+        // Form doğrulama
+        document.addEventListener('DOMContentLoaded', function() {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    const submitBtn = form.querySelector('.submit-btn');
+                    submitBtn.style.opacity = '0.7';
+                    submitBtn.textContent = 'İşleniyor...';
+                    
+                    // 3 saniye sonra eski haline döndür
+                    setTimeout(() => {
+                        submitBtn.style.opacity = '1';
+                        if (form.action.includes('Login')) {
+                            submitBtn.textContent = 'Giriş Yap';
+                        } else {
+                            submitBtn.textContent = 'Hesap Oluştur';
+                        }
+                    }, 3000);
+                });
+            });
+        });
+
+        // Dinamik form etkileşimi
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - DepoMaster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    @RenderSection("Styles", required: false)
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --primary-light: #a29bfe;
+            --secondary-color: #00cec9;
+            --background-color: #f9f9ff;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --text-light: #777777;
+            --nav-link-color: #555;
+            --nav-link-hover: #6c63ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: var(--card-color);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+            .navbar.scrolled {
+                padding: 1rem 5%;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+            .logo i {
+                margin-right: 0.5rem;
+            }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--nav-link-color);
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+            .nav-link i {
+                margin-right: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .nav-link:hover {
+                color: var(--nav-link-hover);
+            }
+
+            .nav-link::before {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 0;
+                background-color: var(--nav-link-hover);
+                transition: width 0.3s ease;
+            }
+
+            .nav-link:hover::before {
+                width: 100%;
+            }
+
+            .nav-link.active {
+                color: var(--nav-link-hover);
+            }
+
+                .nav-link.active::before {
+                    width: 100%;
+                }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: var(--primary-light);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+            }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+            .btn-secondary:hover {
+                background-color: var(--primary-color);
+                color: white;
+                transform: translateY(-2px);
+            }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .profile-btn:hover {
+                background-color: rgba(108, 99, 255, 0.2);
+                transform: translateY(-2px);
+            }
+
+            .profile-btn i {
+                margin-right: 0.5rem;
+            }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-boxes"></i>
+            <span>DepoMaster</span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="@Url.Action("Index", "Home")" class="nav-link">
+                <i class="fas fa-home"></i> Ana Sayfa
+            </a>
+            <a href="@Url.Action("Hakkimizda", "Home")" class="nav-link">
+                <i class="fas fa-info-circle"></i> Hakkımızda
+            </a>
+            <a href="@Url.Action("Tarihce", "Home")" class="nav-link">
+                <i class="fas fa-history"></i> Tarihçe
+            </a>
+            <a href="@Url.Action("Paketler", "Home")" class="nav-link">
+                <i class="fas fa-boxes"></i> Paketler
+            </a>
+            <div class="btn-group">
+                <a href="@Url.Action("Login", "Auth")" class="btn btn-secondary">
+                    Giriş Yap / Kayıt Ol
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top:80px">
+        @RenderBody()
+    </div>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
